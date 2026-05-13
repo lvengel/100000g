@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ملخص الاختبار - تاريخ وجغرافيا</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --card: #1a2235;
+    --border: #2a3550;
+    --gold: #f5c842;
+    --red: #ff4757;
+    --green: #2ed573;
+    --blue: #54a0ff;
+    --purple: #a29bfe;
+    --text: #e8ecf0;
+    --muted: #8899aa;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Cairo', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    padding: 16px;
+    min-height: 100vh;
+  }
+
+  .header {
+    text-align: center;
+    padding: 20px 16px 16px;
+    background: linear-gradient(135deg, #1a2235, #0d1629);
+    border: 2px solid var(--gold);
+    border-radius: 16px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 150px; height: 150px;
+    background: radial-gradient(circle, rgba(245,200,66,0.15), transparent 70%);
+    pointer-events: none;
+  }
+  .header h1 {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .header p { color: var(--muted); font-size: 13px; }
+  .timer-badge {
+    display: inline-block;
+    background: var(--red);
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-top: 8px;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .tab {
+    flex: 1;
+    min-width: 100px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    transition: all 0.2s;
+  }
+  .tab:hover { border-color: var(--gold); color: var(--text); }
+  .tab.active { background: var(--gold); color: #0a0e1a; border-color: var(--gold); }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+
+  .card-title {
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 20px;
+    margin-right: auto;
+  }
+  .badge-hot { background: rgba(255,71,87,0.2); color: var(--red); border: 1px solid var(--red); }
+  .badge-med { background: rgba(84,160,255,0.2); color: var(--blue); border: 1px solid var(--blue); }
+
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .mini-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .mini-title {
+    font-weight: 700;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  ul { padding-right: 18px; }
+  ul li { margin-bottom: 5px; font-size: 14px; }
+  ul li::marker { color: var(--gold); }
+
+  .highlight {
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .red { color: var(--red); font-weight: 700; }
+  .green { color: var(--green); font-weight: 700; }
+  .blue { color: var(--blue); font-weight: 700; }
+  .purple { color: var(--purple); font-weight: 700; }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+    padding-right: 24px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    right: 8px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold), var(--blue));
+  }
+  .tl-item {
+    position: relative;
+    padding: 6px 0 6px 0;
+    padding-right: 16px;
+  }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    right: -19px;
+    top: 13px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--bg);
+  }
+  .tl-year { color: var(--gold); font-weight: 900; font-size: 13px; }
+  .tl-text { font-size: 13px; color: var(--text); }
+
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .compare-table th {
+    background: rgba(245,200,66,0.15);
+    color: var(--gold);
+    padding: 10px 8px;
+    text-align: right;
+    border: 1px solid var(--border);
+    font-weight: 700;
+  }
+  .compare-table td {
+    padding: 9px 8px;
+    border: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .compare-table tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+
+  .q-card {
+    background: rgba(255,255,255,0.03);
+    border-right: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .q-card .q {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+  .q-card .a {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  .geo-card {
+    border-right: 4px solid var(--green);
+  }
+  .geo-card .q { color: var(--green); }
+
+  .steps {
+    counter-reset: step;
+    list-style: none;
+    padding: 0;
+  }
+  .steps li {
+    counter-increment: step;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 14px;
+  }
+  .steps li:last-child { border-bottom: none; }
+  .steps li::before {
+    content: counter(step);
+    min-width: 24px;
+    height: 24px;
+    background: var(--gold);
+    color: #0a0e1a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 12px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .key-numbers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .kn-item {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+  }
+  .kn-num {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--gold);
+    font-family: 'Tajawal', sans-serif;
+  }
+  .kn-label { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  .separator { height: 1px; background: var(--border); margin: 12px 0; }
+
+  .tip-box {
+    background: rgba(245,200,66,0.08);
+    border: 1px solid rgba(245,200,66,0.3);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
+    font-size: 13px;
+  }
+  .tip-box strong { color: var(--gold); }
+
+  @media (max-width: 480px) {
+    .row { grid-template-columns: 1fr; }
+    .key-numbers { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🎯 ملخص الاختبار — تاريخ وجغرافيا</h1>
+  <p>2ème Année Secondaire — الأكثر احتمالاً</p>
+  <div class="timer-badge">⏱ عندك ساعة — اقرأ بتركيز</div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="showTab('h1')">⚔️ ح.ع. أولى</div>
+  <div class="tab" onclick="showTab('h2')">💣 ح.ع. ثانية</div>
+  <div class="tab" onclick="showTab('compare')">📊 مقارنة</div>
+  <div class="tab" onclick="showTab('geo')">🗺️ جغرافيا</div>
+  <div class="tab" onclick="showTab('questions')">❓ أسئلة</div>
+</div>
+
+<!-- ===== SECTION 1: WWI ===== -->
+<div class="section active" id="h1">
+
+  <div class="tip-box">
+    <strong>⚡ الأهم:</strong> الأسباب + النتائج + معاهدة فرساي — هذي الـ 3 نقاط تطيح دايما
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      📅 الخط الزمني
+      <span class="badge badge-hot">احفظ</span>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">28 يونيو 1914</div>
+        <div class="tl-text">اغتيال الأرشيدوق <span class="highlight">فرانز فرديناند</span> في سراييفو</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1 أغسطس 1914</div>
+        <div class="tl-text">إعلان الحرب الرسمي — بداية ح.ع. أولى</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1917</div>
+        <div class="tl-text">دخول <span class="blue">الولايات المتحدة</span> مع الحلفاء + ثورة روسيا وخروجها</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">11 نوفمبر 1918</div>
+        <div class="tl-text">هدنة <span class="highlight">كومبيين</span> — نهاية الحرب</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">يونيو 1919</div>
+        <div class="tl-text">معاهدة <span class="red">فرساي</span> — العقوبة على ألمانيا</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1920</div>
+        <div class="tl-text">تأسيس <span class="green">عصبة الأمم</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔍 الأسباب</div>
+    <div class="mini-title" style="margin-bottom:8px">أسباب غير مباشرة (عميقة):</div>
+    <ul>
+      <li>التنافس الاستعماري بين الدول الكبرى</li>
+      <li>سباق التسلح وتشكيل التحالفات</li>
+      <li>النزعات القومية (خاصة في البلقان)</li>
+      <li>الخلافات الحدودية (الألزاس واللورين)</li>
+    </ul>
+    <div class="separator"></div>
+    <div class="mini-title" style="margin-bottom:8px">السبب المباشر:</div>
+    <p style="font-size:14px">اغتيال الأرشيدوق <span class="highlight">فرانز فرديناند</span> في سراييفو — 28 يونيو 1914</p>
+  </div>
+
+  <div class="row">
+    <div class="mini-card">
+      <div class="mini-title">🤝 الحلفاء (الوفاق)</div>
+      <ul style="padding-right:14px">
+        <li>فرنسا</li>
+        <li>بريطانيا</li>
+        <li>روسيا</li>
+        <li>إيطاليا</li>
+        <li>الولايات م. (1917)</li>
+      </ul>
+    </div>
+    <div class="mini-card">
+      <div class="mini-title">⚔️ المحور</div>
+      <ul style="padding-right:14px">
+        <li>ألمانيا</li>
+        <li>النمسا-المجر</li>
+        <li>الدولة العثمانية</li>
+        <li>بلغاريا</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📜 نتائج معاهدة فرساي 1919
+      <span class="badge badge-hot">مهم جداً</span>
+    </div>
+    <ul>
+      <li>ألمانيا تدفع <span class="red">تعويضات ضخمة</span> للحلفاء</li>
+      <li>ألمانيا تفقد <span class="red">13%</span> من أراضيها و<span class="red">10%</span> من سكانها</li>
+      <li>تقليص الجيش الألماني إلى 100,000 جندي</li>
+      <li>ألمانيا تتحمل كامل <span class="red">مسؤولية الحرب</span></li>
+      <li>ظهور دول جديدة: بولندا، تشيكوسلوفاكيا، يوغوسلافيا</li>
+      <li>سقوط 4 إمبراطوريات: ألمانية، نمساوية، عثمانية، روسية</li>
+      <li>تأسيس <span class="green">عصبة الأمم</span> 1920</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">💀 النتائج البشرية والاقتصادية</div>
+    <div class="key-numbers">
+      <div class="kn-item"><div class="kn-num">10م</div><div class="kn-label">قتيل</div></div>
+      <div class="kn-item"><div class="kn-num">20م</div><div class="kn-label">جريح</div></div>
+      <div class="kn-item"><div class="kn-num">4</div><div class="kn-label">إمبراطوريات سقطت</div></div>
+      <div class="kn-item"><div class="kn-num">1920</div><div class="kn-label">تأسيس عصبة الأمم</div></div>
+    </div>
+    <div class="separator"></div>
+    <ul style="margin-top:8px">
+      <li>دمار اقتصادي ضخم في أوروبا</li>
+      <li>تقدم اقتصادي لصالح <span class="blue">الولايات المتحدة</span></li>
+      <li>بطالة ومجاعة وانتشار أوبئة</li>
+    </ul>
+  </div>
+
+</div>
+
+<!-- ===== SECTION 2: WWII ===== -->
+<div class="section" id="h2">
+
+  <div class="tip-box">
+    <strong>⚡ الأهم:</strong> فرساي → النازية → ح.ع.2 — هذا الترابط يطيح كثيراً في المقالات
+  </div>
+
+  <div class="card">
+    <div class="card-title">📅 الخط الزمني</div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">1 سبتمبر 1939</div>
+        <div class="tl-text">غزو ألمانيا لـ<span class="highlight">بولندا</span> — بداية الحرب</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1940</div>
+        <div class="tl-text">سقوط <span class="red">فرنسا</span> أمام ألمانيا</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">7 ديسمبر 1941</div>
+        <div class="tl-text">هجوم <span class="highlight">بيرل هاربر</span> — دخول أمريكا الحرب</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1942-1943</div>
+        <div class="tl-text">معركة <span class="green">ستالينغراد</span> — نقطة التحول لصالح الحلفاء</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">6 يونيو 1944</div>
+        <div class="tl-text">إنزال <span class="highlight">نورماندي</span> — فتح الجبهة الغربية</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">8 مايو 1945</div>
+        <div class="tl-text">استسلام <span class="red">ألمانيا</span></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">6 و9 أغسطس 1945</div>
+        <div class="tl-text">قنبلة نووية على <span class="red">هيروشيما وناغازاكي</span></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2 سبتمبر 1945</div>
+        <div class="tl-text">استسلام <span class="red">اليابان</span> — نهاية الحرب</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔍 أسباب الحرب العالمية الثانية
+      <span class="badge badge-hot">احفظ</span>
+    </div>
+    <ul>
+      <li>قسوة <span class="highlight">معاهدة فرساي</span> وإهانتها لألمانيا</li>
+      <li>الأزمة الاقتصادية الكبرى (<span class="highlight">كساد 1929</span>)</li>
+      <li>صعود الأنظمة الديكتاتورية: <span class="red">النازية</span> في ألمانيا، <span class="red">الفاشية</span> في إيطاليا</li>
+      <li>فشل عصبة الأمم في حفظ السلام</li>
+      <li>سياسة التهدئة التي شجعت هتلر على التوسع</li>
+      <li><span class="red">السبب المباشر:</span> غزو بولندا 1939</li>
+    </ul>
+  </div>
+
+  <div class="row">
+    <div class="mini-card">
+      <div class="mini-title">🤝 الحلفاء</div>
+      <ul style="padding-right:14px">
+        <li>بريطانيا</li>
+        <li>فرنسا</li>
+        <li>الاتحاد السوفياتي</li>
+        <li>الولايات المتحدة</li>
+      </ul>
+    </div>
+    <div class="mini-card">
+      <div class="mini-title">⚔️ المحور</div>
+      <ul style="padding-right:14px">
+        <li>ألمانيا النازية</li>
+        <li>إيطاليا الفاشية</li>
+        <li>اليابان الإمبراطورية</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📜 نتائج الحرب العالمية الثانية
+      <span class="badge badge-hot">مهم</span>
+    </div>
+    <ul>
+      <li>تأسيس <span class="green">هيئة الأمم المتحدة</span> 1945 (بديلاً عن عصبة الأمم)</li>
+      <li>تقسيم ألمانيا إلى <span class="blue">4 مناطق</span> نفوذ</li>
+      <li>بداية <span class="red">الحرب الباردة</span> بين أمريكا والسوفييت</li>
+      <li>انقسام العالم: كتلة غربية (رأسمالية) + كتلة شرقية (اشتراكية)</li>
+      <li>بروز أمريكا والاتحاد السوفياتي كقوتين عظميين</li>
+      <li>بداية حركات التحرر في المستعمرات (بما فيها الجزائر)</li>
+    </ul>
+    <div class="separator"></div>
+    <div class="key-numbers">
+      <div class="kn-item"><div class="kn-num">60م+</div><div class="kn-label">قتيل</div></div>
+      <div class="kn-item"><div class="kn-num">1945</div><div class="kn-label">تأسيس الأمم المتحدة</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🏛️ مؤتمر يالطا 1945
+      <span class="badge badge-med">يطيح</span>
+    </div>
+    <p style="font-size:13px; margin-bottom:8px">فبراير 1945 — اجتمع <span class="highlight">روزفلت + تشرشل + ستالين</span> لتقرير مصير أوروبا:</p>
+    <ul>
+      <li>تقسيم ألمانيا وعاصمتها برلين</li>
+      <li>تحديد مناطق النفوذ في أوروبا</li>
+      <li>الاتفاق على تأسيس الأمم المتحدة</li>
+      <li>انضمام السوفييت للحرب ضد اليابان</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== SECTION 3: COMPARE ===== -->
+<div class="section" id="compare">
+
+  <div class="tip-box">
+    <strong>⚡ سؤال المقارنة يطيح دائماً</strong> — احفظ هذا الجدول جيداً
+  </div>
+
+  <div class="card">
+    <div class="card-title">📊 مقارنة بين الحربين العالميتين</div>
+    <table class="compare-table">
+      <tr>
+        <th>العنصر</th>
+        <th>ح.ع. أولى</th>
+        <th>ح.ع. ثانية</th>
+      </tr>
+      <tr>
+        <td><strong>الفترة</strong></td>
+        <td>1914 — 1918</td>
+        <td>1939 — 1945</td>
+      </tr>
+      <tr>
+        <td><strong>السبب المباشر</strong></td>
+        <td>اغتيال فرانز فرديناند</td>
+        <td>غزو بولندا</td>
+      </tr>
+      <tr>
+        <td><strong>الحلفاء</strong></td>
+        <td>فرنسا + بريطانيا + روسيا + أمريكا</td>
+        <td>فرنسا + بريطانيا + السوفييت + أمريكا</td>
+      </tr>
+      <tr>
+        <td><strong>المحور</strong></td>
+        <td>ألمانيا + النمسا + العثمانيون</td>
+        <td>ألمانيا + إيطاليا + اليابان</td>
+      </tr>
+      <tr>
+        <td><strong>الخسائر</strong></td>
+        <td class="red">~10 مليون قتيل</td>
+        <td class="red">+60 مليون قتيل</td>
+      </tr>
+      <tr>
+        <td><strong>المعاهدة</strong></td>
+        <td>فرساي 1919</td>
+        <td>مؤتمر يالطا/بوتسدام 1945</td>
+      </tr>
+      <tr>
+        <td><strong>المنظمة الدولية</strong></td>
+        <td>عصبة الأمم 1920</td>
+        <td>الأمم المتحدة 1945</td>
+      </tr>
+      <tr>
+        <td><strong>ما بعد الحرب</strong></td>
+        <td>صعود النازية → ح.ع.2</td>
+        <td>الحرب الباردة</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔗 الرابط بين الحربين
+      <span class="badge badge-hot">مقالة كاملة</span>
+    </div>
+    <div class="steps">
+      <li>معاهدة فرساي 1919 فرضت شروطاً قاسية ومهينة على ألمانيا</li>
+      <li>الأزمة الاقتصادية 1929 زادت البؤس الألماني</li>
+      <li>استغل هتلر هذا الإحباط وصعد إلى السلطة 1933</li>
+      <li>بدأ هتلر التوسع ونقض شروط فرساي</li>
+      <li>غزو بولندا 1939 أشعل فتيل الحرب العالمية الثانية</li>
+    </div>
+    <p style="font-size:13px; color: var(--gold); margin-top:10px; font-weight:700">← هذا هو الجواب المثالي لسؤال "كيف مهدت ح.ع.1 لح.ع.2؟"</p>
+  </div>
+</div>
+
+<!-- ===== SECTION 4: GEO ===== -->
+<div class="section" id="geo">
+
+  <div class="tip-box">
+    <strong>⚡ الجغرافيا:</strong> الأقاليم الثلاثة + العوامل + خطوات التقسيم الإداري
+  </div>
+
+  <div class="card">
+    <div class="card-title">🗺️ الأقاليم الطبيعية الثلاثة للجزائر
+      <span class="badge badge-hot">احفظ</span>
+    </div>
+    <table class="compare-table">
+      <tr>
+        <th>الإقليم</th>
+        <th>المناخ</th>
+        <th>السكان</th>
+        <th>النشاط</th>
+      </tr>
+      <tr>
+        <td><strong class="blue">التلي (الشمال)</strong></td>
+        <td>متوسطي رطب</td>
+        <td class="green">مرتفع جداً (+90%)</td>
+        <td>زراعة، صناعة، خدمات</td>
+      </tr>
+      <tr>
+        <td><strong class="purple">الهضاب العليا</strong></td>
+        <td>شبه جاف</td>
+        <td>منخفض</td>
+        <td>رعي، زراعة محدودة</td>
+      </tr>
+      <tr>
+        <td><strong class="gold">الصحراوي (الجنوب)</strong></td>
+        <td>جاف حار</td>
+        <td class="red">منخفض جداً</td>
+        <td>محروقات، سياحة</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">👥 العوامل الاجتماعية لتوزيع السكان</div>
+    <div class="row">
+      <div class="mini-card">
+        <div class="mini-title">عوامل طبيعية</div>
+        <ul style="padding-right:14px">
+          <li>المناخ المعتدل في الشمال</li>
+          <li>توفر المياه والأمطار</li>
+          <li>خصوبة التربة</li>
+          <li>تضاريس سهلة</li>
+        </ul>
+      </div>
+      <div class="mini-card">
+        <div class="mini-title">عوامل بشرية</div>
+        <ul style="padding-right:14px">
+          <li>تركز المدن الكبرى</li>
+          <li>فرص العمل والخدمات</li>
+          <li>شبكة المواصلات</li>
+          <li>الموروث التاريخي</li>
+        </ul>
+      </div>
+    </div>
+    <div class="separator"></div>
+    <p style="font-size:13px"><span class="highlight">النتيجة:</span> أكثر من 90% من السكان يعيشون في الشمال رغم أنه يمثل ~12% من مساحة الجزائر</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🏛️ مراحل التقسيم الإداري (إنشاء ولاية جديدة)
+      <span class="badge badge-hot">مهم</span>
+    </div>
+    <ol class="steps">
+      <li><strong>دراسة الجدوى:</strong> وزارة الداخلية تدرس المنطقة المقترحة (المساحة، السكان، الاحتياجات)</li>
+      <li><strong>اللجنة الوطنية:</strong> يشكّل رئيس الجمهورية لجنة من عدة وزارات للإشراف</li>
+      <li><strong>سن القانون:</strong> البرلمان يصوت على قانون إنشاء الولاية الجديدة</li>
+      <li><strong>المرسوم الرئاسي:</strong> رئيس الجمهورية يُصدر مرسوم التطبيق</li>
+      <li><strong>الانتخابات المحلية:</strong> انتخاب المجلس الشعبي الولائي</li>
+      <li><strong>تخصيص الميزانية:</strong> تحديد الموارد المالية للولاية الجديدة</li>
+    </ol>
+    <div class="separator"></div>
+    <div class="tip-box" style="margin-bottom:0">
+      <strong>مثال تطبيقي:</strong> قانون رقم 19-12 (ديسمبر 2019) أنشأ 10 ولايات جنوبية جديدة: تيميمون، برج باجي مختار، إن صالح، إن قزام، جانت، توقرت، أولاد جلال، بني عباس، المنيعة، المغير
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⚠️ مشاكل الأقاليم وآفاقها</div>
+    <table class="compare-table">
+      <tr>
+        <th>الإقليم</th>
+        <th>المشاكل</th>
+        <th>الحلول</th>
+      </tr>
+      <tr>
+        <td><strong class="blue">التلي</strong></td>
+        <td>اكتظاظ، تلوث، أزمة سكن</td>
+        <td>توزيع السكان، مدن جديدة</td>
+      </tr>
+      <tr>
+        <td><strong class="purple">الهضاب</strong></td>
+        <td>تصحر، جفاف، نزوح ريفي</td>
+        <td>تشجير، سدود، دعم الفلاحة</td>
+      </tr>
+      <tr>
+        <td><strong class="gold">الصحراء</strong></td>
+        <td>عزلة، حرارة، نقص مياه</td>
+        <td>طاقة شمسية، طرق، ولايات جديدة</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<!-- ===== SECTION 5: QUESTIONS ===== -->
+<div class="section" id="questions">
+
+  <div class="tip-box">
+    <strong>⚡ هذي الأسئلة الأكثر تكراراً</strong> — اقرأ الجواب بصوت عالٍ مرة وحدة تكفي
+  </div>
+
+  <div class="q-card">
+    <div class="q">س1: ما الأسباب الرئيسية للحرب العالمية الأولى؟</div>
+    <div class="a">
+      <strong>أسباب غير مباشرة:</strong> التنافس الاستعماري، سباق التسلح، التحالفات العسكرية، والنزعات القومية في البلقان.<br>
+      <strong>السبب المباشر:</strong> اغتيال الأرشيدوق فرانز فرديناند في سراييفو يوم 28 يونيو 1914.
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q">س2: ما أهم نتائج معاهدة فرساي 1919؟</div>
+    <div class="a">
+      ألمانيا تدفع تعويضات، تفقد 13% من أراضيها، يُقيّد جيشها. سقطت 4 إمبراطوريات، ظهرت دول جديدة، وأُسست عصبة الأمم 1920.
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q">س3: كيف مهّدت الحرب العالمية الأولى للثانية؟</div>
+    <div class="a">
+      فرساي 1919 أهانت ألمانيا → أزمة 1929 فاقمت البؤس → صعود هتلر والنازية 1933 → التوسع ونقض فرساي → غزو بولندا 1939 = ح.ع.2
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q">س4: ما أهم نتائج الحرب العالمية الثانية؟</div>
+    <div class="a">
+      +60 مليون قتيل. تأسيس الأمم المتحدة 1945. تقسيم ألمانيا. انقسام العالم إلى كتلتين (شرقية/غربية). بداية الحرب الباردة. انطلاق حركات التحرر.
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q">س5: قارن بين الحربين العالميتين من حيث الأسباب والنتائج</div>
+    <div class="a">
+      <strong>الأسباب:</strong> ح.ع.1 = قومية + استعمار + اغتيال / ح.ع.2 = فرساي + كساد + نازية<br>
+      <strong>النتائج:</strong> ح.ع.1 = عصبة الأمم (فاشلة) / ح.ع.2 = أمم متحدة + حرب باردة<br>
+      <strong>الخسائر:</strong> ح.ع.1 = 10 مليون / ح.ع.2 = +60 مليون
+    </div>
+  </div>
+
+  <div class="q-card geo-card">
+    <div class="q">س6: ما العوامل الاجتماعية المؤثرة في توزيع سكان الجزائر؟</div>
+    <div class="a">
+      <strong>عوامل طبيعية:</strong> المناخ المعتدل في الشمال، توفر المياه، خصوبة التربة.<br>
+      <strong>عوامل بشرية:</strong> تركز المدن والخدمات والفرص الاقتصادية في الشمال.<br>
+      <strong>النتيجة:</strong> 90%+ من السكان في الشمال رغم ضيق مساحته.
+    </div>
+  </div>
+
+  <div class="q-card geo-card">
+    <div class="q">س7: اذكر خطوات إنشاء ولاية جديدة في الجزائر</div>
+    <div class="a">
+      1- دراسة جدوى (وزارة الداخلية) → 2- تشكيل لجنة وطنية → 3- تصويت البرلمان على القانون → 4- مرسوم رئاسي → 5- انتخابات محلية → 6- تخصيص ميزانية
+    </div>
+  </div>
+
+  <div class="q-card geo-card">
+    <div class="q">س8: ما مشاكل الإقليم الصحراوي في الجزائر وكيف يمكن التغلب عليها؟</div>
+    <div class="a">
+      <strong>المشاكل:</strong> العزلة وصعوبة المواصلات، المناخ المتطرف، نقص المياه، زحف الرمال.<br>
+      <strong>الحلول:</strong> استغلال الطاقة الشمسية، مد الطرق، إنشاء ولايات جديدة للتقريب الإداري.
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px; border-color: var(--gold)">
+    <div class="card-title" style="color: var(--gold)">⭐ أرقام لا تنساها في الاختبار</div>
+    <div class="key-numbers">
+      <div class="kn-item"><div class="kn-num">1914</div><div class="kn-label">بداية ح.ع.1</div></div>
+      <div class="kn-item"><div class="kn-num">1918</div><div class="kn-label">نهاية ح.ع.1</div></div>
+      <div class="kn-item"><div class="kn-num">1939</div><div class="kn-label">بداية ح.ع.2</div></div>
+      <div class="kn-item"><div class="kn-num">1945</div><div class="kn-label">نهاية ح.ع.2</div></div>
+      <div class="kn-item"><div class="kn-num">10م</div><div class="kn-label">قتلى ح.ع.1</div></div>
+      <div class="kn-item"><div class="kn-num">60م+</div><div class="kn-label">قتلى ح.ع.2</div></div>
+      <div class="kn-item"><div class="kn-num">1919</div><div class="kn-label">معاهدة فرساي</div></div>
+      <div class="kn-item"><div class="kn-num">1945</div><div class="kn-label">الأمم المتحدة</div></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>
